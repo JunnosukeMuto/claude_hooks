@@ -1,0 +1,22 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/deny-protected-branch-push.sh\"",
+            "if": "Bash(git *)",
+            "statusMessage": "Checking protected-branch push/merge guard..."
+          },
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/deny-cdk-write.sh\"",
+            "statusMessage": "Checking CDK write guard..."
+          }
+        ]
+      }
+    ]
+  }
+}

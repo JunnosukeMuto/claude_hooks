@@ -1,0 +1,23 @@
+# AWS へ書き込む CDK サブコマンドは deny
+deny	cdk deploy
+deny	npx cdk deploy --all
+deny	npx aws-cdk@2.150.0 destroy MyStack
+deny	cdk --profile x bootstrap
+deny	cd infra && npx cdk deploy
+deny	pnpm cdk watch
+deny	cdk import MyStack
+deny	cdk rollback MyStack
+deny	cdk gc
+deny	cdk refactor
+
+# 読み取り・ローカルのみのサブコマンドは許可（pr-create の synth/diff）
+allow	cdk synth
+allow	npx cdk diff > out.txt
+allow	cdk ls
+allow	cdk init app --language typescript
+allow	cdk synth && echo deploy
+
+# cdk コマンドではないものは許可
+allow	git commit -m 'cdk deploy fix'
+allow	grep -r "cdk deploy" docs/
+allow	ls

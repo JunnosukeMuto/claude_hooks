@@ -1,0 +1,15 @@
+# feature ブランチ上
+deny	git push origin main
+deny	git push origin master
+deny	git push origin HEAD:main
+deny	git push -u origin feature/x:refs/heads/master
+allow	git push -u origin feature/test
+allow	git push
+allow	git merge main
+
+@branch main
+deny	git push
+deny	git push origin
+deny	git merge feature/x
+allow	git push origin feature/x
+allow	git status
